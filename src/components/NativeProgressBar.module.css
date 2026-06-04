@@ -1,0 +1,20 @@
+.parent {
+    position: relative;
+    width: 40%;
+    height: 20px;
+    border-radius:10px;
+    border: 2px solid rgb(25, 18, 18);
+    margin: 20px;
+    overflow: hidden;
+}
+
+.percentageText {
+    position: absolute;
+    left:50%;
+    bottom: 1px;
+}
+
+.progress {
+    height: inherit;
+    background-color: rgb(43, 255, 0);
+}

@@ -1,24 +1,25 @@
-import React from 'react';
+import React, { lazy } from "react";
+import "./App.css"
 import logo from './logo.svg';
-import './App.css';
+import { NativeProgressBar } from "./components/NativeProgressBar";
+import MUIButtonComp from "./components/MUIButtonComp";
+const LazyComp = lazy(() => import("./components/LazyComp"))
 
 function App() {
+  const greet:string = "i am app comp"
+
+  let data = (async function() {
+    return "hello"
+  })
+  console.log(data())
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="head">
+      {greet}
+      <img src={logo} alt="logo" width={"200px"}></img>
+      <NativeProgressBar />
+      <MUIButtonComp />
+      <LazyComp />
     </div>
   );
 }
